@@ -1,0 +1,89 @@
+# Food Ordering App
+
+# Menu stored as dictionary: item -> price
+menu = {
+    "Pizza": 250,
+    "Burger": 150,
+    "Pasta": 200,
+    "Salad": 120,
+    "Coffee": 80
+}
+
+# Cart stored as dictionary: item -> quantity
+cart = {}
+
+def display_menu():
+    print("\n--- MENU ---")
+    for item, price in menu.items():
+        print(f"{item}: ₹{price}")
+    print("------------")
+
+def add_to_cart(item, quantity):
+    if item in menu:
+        if item in cart:
+            cart[item] += quantity
+        else:
+            cart[item] = quantity
+        print(f"Added {quantity} x {item} to cart.")
+    else:
+        print("Item not found in menu.")
+
+def remove_from_cart(item):
+    if item in cart:
+        del cart[item]
+        print(f"Removed {item} from cart.")
+    else:
+        print("Item not found in cart.")
+
+def view_cart():
+    print("\n--- CART ---")
+    if not cart:
+        print("Your cart is empty.")
+    else:
+        total = 0
+        for item, quantity in cart.items():
+            price = menu[item] * quantity
+            total += price
+            print(f"{item} x {quantity} = ₹{price}")
+        print(f"Total: ₹{total}")
+    print("------------")
+
+def checkout():
+    print("\n--- CHECKOUT ---")
+    if not cart:
+        print("Your cart is empty. Nothing to checkout.")
+    else:
+        total = sum(menu[item] * quantity for item, quantity in cart.items())
+        print("Order placed successfully!")
+        print(f"Final Total: ₹{total}")
+        cart.clear()
+    print("Thank you for ordering!")
+
+# Main loop
+def main():
+    while True:
+        print("\nOptions: menu | add | remove | cart | checkout | exit")
+        choice = input("Enter your choice: ").lower()
+
+        if choice == "menu":
+            display_menu()
+        elif choice == "add":
+            item = input("Enter item name: ").title()
+            quantity = int(input("Enter quantity: "))
+            add_to_cart(item, quantity)
+        elif choice == "remove":
+            item = input("Enter item name to remove: ").title()
+            remove_from_cart(item)
+        elif choice == "cart":
+            view_cart()
+        elif choice == "checkout":
+            checkout()
+        elif choice == "exit":
+            print("Exiting app. Goodbye!")
+            break
+        else:
+            print("Invalid choice. Try again.")
+
+# Run the app
+if __name__ == "__main__":
+    main()
